@@ -6,7 +6,19 @@ import { renderCoordinatesDetails } from './coordinates-details.js'
 const renderHutDetails = (feature) => {
     const docIcons = new DocIcons();
     const facilityIcons = docIcons.icons(feature.properties.facilities, 'facilities');
-    let html = `<div class="doc-icons facilities-icons">`;
+    let html = '';
+    if (feature.properties.hutSymbol === "unknown-hut") {
+        html += `<div class="alert alert-danger d-flex align-items-center" role="alert">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="bi flex-shrink-0 me-2" viewBox="0 0 16 16" height=24 width=24 role="img" aria-label="Warning:">
+                        <use href="#mapbox-assist--warning"></use>
+                    </svg>
+                    <div>
+                        Incomplete information found for this hut. This hut may be closed.<br>
+                        Please check the DOC website using the link below for more information.
+                    </div>
+                </div>`
+    }
+    html += `<div class="doc-icons facilities-icons">`;
     html += `<svg class="doc-icon" aria-labelledby="capacity-title" role="img"><title id="capacity-title">Capacity</title>
                 <use href="#bunk-bed"></use></svg><span>${parseFloat(feature.properties.numberOfBunks || 0)}</span>`;
     html += `${facilityIcons}</div>`;
@@ -86,7 +98,7 @@ export async function docSymbolsHandler(feature, map) {
             html = `<p style="text-align: center; min-height: 180px; margin-bottom: 0;">
                     <img width="100%" height="auto" src="${feature.properties.introductionThumbnail.replace('large', 'hero')}" 
                     alt="${feature.properties.name}" onerror="this.parentElement.remove();"></p>`;
-        html += `<p>${feature.properties.introduction}</p>`;
+        html += `<p>${feature.properties.introduction ?? ''}</p>`;
         introduction.innerHTML = html;
         offCanvasBody.append(introduction);
 
@@ -106,7 +118,7 @@ export async function docSymbolsHandler(feature, map) {
     } else {
         DocIcons.loadSpriteSheet();
         offCanvasBody.insertAdjacentHTML(
-            'beforeend', 
+            'beforeend',
             `<div class="detail-row no-details-warning">
                 <div class="col-icon doc-icons"><svg class="doc-icon"><use href="#warning-triangle"></use></svg></div>
                 <div class="col-description">DOC does not provide specific details for this facility.</div>
@@ -120,7 +132,7 @@ export async function docSymbolsHandler(feature, map) {
         offCanvasBody.insertAdjacentHTML('beforeend', html);
     }
     offCanvasBody.insertAdjacentHTML(
-        'beforeend', 
+        'beforeend',
         `<div class="more-information">
             <a class="btn btn-primary" href="${externalLink}" target="_blank">Visit DOC Site
             <svg class="inline-icon"><use href="#feature-open_external"></use></svg>
