@@ -12,7 +12,7 @@ const renderHutDetails = (feature) => {
                     <svg xmlns="http://www.w3.org/2000/svg" class="bi flex-shrink-0 me-2" viewBox="0 0 16 16" height=24 width=24 role="img" aria-label="Warning:">
                         <use href="#mapbox-assist--warning"></use>
                     </svg>
-                    <div>
+                    <div class="missing-information">
                         Incomplete information found for this hut. This hut may be closed.<br>
                         Please check the DOC website using the link below for more information.
                     </div>
