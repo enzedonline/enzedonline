@@ -2,20 +2,21 @@ import { BaseAccordion } from '../components/accordion.js';
 
 const fetchFeatureAlerts = async (assetId, type) => {
     try {
-        const xapiKey = window.env?.DOC_API_KEY;
-
+        const xapiKey = import.meta.env.VITE_DOC_API_KEY;
         const response = await fetch(`https://api.doc.govt.nz/${type}/${assetId}/alerts`, {
             headers: {
                 'x-api-key': xapiKey
             }
         });
         if (!response.ok) {
-            throw new Error(`Failed to fetch alerts: ${response.statusText}`);
+            console.log(`Failed to fetch alerts: ${response.status} ${response.statusText}`);
+            return Promise.resolve([]);
         }
         const responseJSON = await response.json();
         return Promise.resolve(responseJSON);
     } catch (error) {
-        return Promise.reject(error);
+        console.log('Error fetching feature alerts:', error);
+        return Promise.resolve([]);
     }
 };
 
