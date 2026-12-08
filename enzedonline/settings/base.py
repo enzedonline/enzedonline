@@ -1,5 +1,4 @@
 import os
-from django.urls import reverse_lazy
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_DIR = os.path.dirname(PROJECT_DIR)
@@ -38,7 +37,6 @@ INSTALLED_APPS = [
     'wagtail.search',
     'wagtail.admin',
     'wagtail',
-    # 'wagtail.users', <-- not used in wagtail 6.2+ with custom user models
     'enzedonline.apps.CustomUsersAppConfig',
 
     'modelcluster',
@@ -62,7 +60,6 @@ INSTALLED_APPS = [
     
     'django_recaptcha',
     'wagtailcaptcha',
-    # "wagtail_analytics",
 ]
 
 MIDDLEWARE = [
